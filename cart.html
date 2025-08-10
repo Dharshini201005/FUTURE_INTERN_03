@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Clone - Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f0f2f2;
+    }
+
+    header {
+      background-color: #131921;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .cart-container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      margin-right: 15px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: bold;
+    }
+
+    .cart-item-price {
+      color: #B12704;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .place-order {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #FFD814;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .place-order:hover {
+      background: #f7ca00;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    🛒 Your Amazon Cart
+  </header>
+
+  <div class="cart-container">
+    <div id="cart-items"></div>
+    <div class="total" id="cart-total"></div>
+    <button class="place-order" onclick="placeOrder()">Place Order</button>
+  </div>
+
+  <script>
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let cartContainer = document.getElementById("cart-items");
+      let totalPrice = 0;
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+        document.getElementById("cart-total").innerHTML = "";
+        return;
+      }
+
+      cartContainer.innerHTML = "";
+
+      cart.forEach(item => {
+        totalPrice += item.price;
+        cartContainer.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-price">₹${item.price.toLocaleString()}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("cart-total").innerHTML = `Total: ₹${totalPrice.toLocaleString()}`;
+    }
+
+    function placeOrder() {
+      alert("Thank you! Your order has been placed successfully.");
+      localStorage.removeItem("cart");
+      loadCart();
+    }
+
+    window.onload = loadCart;
+  </script>
+
+</body>
+</html>

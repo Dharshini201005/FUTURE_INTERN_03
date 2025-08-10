@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "D:/fullstack"
+		},
+		{
+			"path": "../../../Documents/sample_project[1]"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "fullstack"
+	}
+}
